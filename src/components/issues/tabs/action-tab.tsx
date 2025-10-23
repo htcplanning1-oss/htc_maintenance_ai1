@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Upload } from "lucide-react";
 
 export function ActionTab({ issue }: { issue: MaintenanceIssue }) {
-    const isActionable = issue.status === 'ACTION';
+    const isActionable = issue.status === '조치중';
 
     return (
         <Card>

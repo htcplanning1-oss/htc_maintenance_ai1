@@ -10,6 +10,7 @@ import { StatusBadge } from '@/components/status-badge';
 import { formatDate } from '@/lib/utils';
 import { Button } from '../ui/button';
 import { DatePicker } from '../ui/date-picker';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../ui/accordion';
 
 export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
     const [searchTerm, setSearchTerm] = useState('');
@@ -23,7 +24,7 @@ export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
                 issue.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 issue.equipmentName.toLowerCase().includes(searchTerm.toLowerCase()) ||
                 issue.equipmentTag.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                (issue.countermeasure?.rootCauseAnalysis.toLowerCase().includes(searchTerm.toLowerCase()) ?? false);
+                (issue.analysis?.summary.toLowerCase().includes(searchTerm.toLowerCase()) ?? false);
             
             const matchesDate = 
                 (!dateFrom || issueDate >= dateFrom) &&
@@ -39,6 +40,16 @@ export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
       setDateTo(undefined);
     }
 
+    const renderDetail = (text: string | undefined) => {
+        if (!text) return null;
+        return text.split('\n').map((line, index) => {
+            if (line.startsWith('*') || line.startsWith('.') || line.startsWith('<')) {
+                return <p key={index} className="pl-4">{line}</p>;
+            }
+            return <p key={index}>{line}</p>;
+        });
+    }
+
     return (
         <Card>
             <CardHeader>
@@ -49,7 +60,7 @@ export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
                     </div>
                     <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                         <Input 
-                            placeholder="장비, 제목, RCA 검색..." 
+                            placeholder="장비, 제목, 분석 요약 검색..." 
                             className="w-full sm:w-64"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
@@ -63,49 +74,53 @@ export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
                 </div>
             </CardHeader>
             <CardContent>
-                <div className="border rounded-lg">
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead className="w-[120px]">이슈 ID</TableHead>
-                                <TableHead>장비</TableHead>
-                                <TableHead>제목</TableHead>
-                                <TableHead className="w-[180px]">상태</TableHead>
-                                <TableHead>해결자</TableHead>
-                                <TableHead className="text-right">완료일</TableHead>
-                            </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {filteredIssues.length > 0 ? (
-                                filteredIssues.map(issue => (
-                                    <TableRow key={issue.id}>
-                                        <TableCell className="font-medium">
-                                            <Link href={`/issues/${issue.id}`} className="text-primary hover:underline">
-                                                {issue.id}
-                                            </Link>
-                                        </TableCell>
-                                        <TableCell>
-                                            <div className="font-medium">{issue.equipmentName}</div>
-                                            <div className="text-sm text-muted-foreground">{issue.equipmentTag}</div>
-                                        </TableCell>
-                                        <TableCell>{issue.title}</TableCell>
-                                        <TableCell>
-                                            <StatusBadge status={issue.status} />
-                                        </TableCell>
-                                        <TableCell>{issue.assignee}</TableCell>
-                                        <TableCell className="text-right">{formatDate(issue.updatedAt)}</TableCell>
-                                    </TableRow>
-                                ))
-                            ) : (
-                                <TableRow>
-                                    <TableCell colSpan={6} className="h-24 text-center">
-                                        일치하는 이슈가 없습니다.
-                                    </TableCell>
-                                </TableRow>
-                            )}
-                        </TableBody>
-                    </Table>
-                </div>
+                <Accordion type="single" collapsible className="w-full">
+                    {filteredIssues.length > 0 ? (
+                        filteredIssues.map(issue => (
+                            <AccordionItem value={issue.id} key={issue.id}>
+                                <AccordionTrigger>
+                                    <div className="flex justify-between w-full pr-4">
+                                        <div className='text-left'>
+                                            <p className="font-semibold">{issue.equipmentName} - {issue.title}</p>
+                                            <p className="text-sm text-muted-foreground">{issue.equipmentTag} | 완료일: {formatDate(issue.updatedAt)}</p>
+                                        </div>
+                                        <StatusBadge status={issue.status} />
+                                    </div>
+                                </AccordionTrigger>
+                                <AccordionContent className="p-4 bg-muted/50 rounded-md">
+                                    <div className="space-y-4 text-sm">
+                                        {issue.history?.plant && <p className='font-bold'>(검사 수행 공장_진동: {issue.history.plant})</p>}
+                                        <h4 className="font-semibold text-base">{issue.history?.checkTitle}</h4>
+
+                                        <div>
+                                            <h5 className="font-semibold">* 설비 정보</h5>
+                                            <div className="whitespace-pre-wrap text-muted-foreground">{renderDetail(issue.history?.equipmentInfo)}</div>
+                                        </div>
+                                        <div>
+                                            <h5 className="font-semibold">* 점검 결과 {issue.history?.checkResultDate && `(${issue.history.checkResultDate})`}</h5>
+                                            <div className="whitespace-pre-wrap text-muted-foreground">{renderDetail(issue.history?.checkResult)}</div>
+                                        </div>
+                                        <div>
+                                            <h5 className="font-semibold">* {issue.history?.causeTitle}</h5>
+                                            <div className="whitespace-pre-wrap text-muted-foreground">{renderDetail(issue.history?.causeDetails)}</div>
+                                        </div>
+                                        <div>
+                                            <h5 className="font-semibold">* 결론</h5>
+                                            <div className="whitespace-pre-wrap text-muted-foreground">{renderDetail(issue.history?.conclusion)}</div>
+                                        </div>
+                                         <Link href={`/issues/${issue.id}`} className="text-primary hover:underline font-semibold">
+                                            전체 이슈 상세 보기
+                                        </Link>
+                                    </div>
+                                </AccordionContent>
+                            </AccordionItem>
+                        ))
+                    ) : (
+                        <div className="text-center text-muted-foreground py-10">
+                            일치하는 이슈가 없습니다.
+                        </div>
+                    )}
+                </Accordion>
             </CardContent>
         </Card>
     );

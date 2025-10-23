@@ -3,7 +3,7 @@ import { HistoryTable } from '@/components/history/history-table';
 
 export default function HistoryPage() {
   // 실제 앱에서는 이 데이터를 가져옵니다.
-  const completedIssues = issues.filter(issue => issue.status === 'COMPLETED');
+  const completedIssues = issues.filter(issue => issue.status === '정비완료' || issue.status === '사후관리');
 
   return (
     <div className="space-y-6">

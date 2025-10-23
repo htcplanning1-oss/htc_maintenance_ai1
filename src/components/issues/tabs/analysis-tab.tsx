@@ -30,13 +30,13 @@ const mockAnalysisData = [
 ]
 
 export function AnalysisTab({ issue }: { issue: MaintenanceIssue }) {
-    const isAnalyzable = issue.status === 'ANALYSIS';
+    const isAnalyzable = issue.status === '정비완료';
     const analysisData = issue.analysis?.data ? [{ name: '진동', Before: issue.analysis.data[0].value, After: issue.analysis.data[1].value }] : mockAnalysisData.slice(0, 1);
 
     return (
         <Card>
             <CardHeader>
-                <CardTitle>유지보수 후 분석</CardTitle>
+                <CardTitle>정비 후 분석</CardTitle>
                 <CardDescription>수리 작업 후 장비 상태 확인.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -90,7 +90,7 @@ export function AnalysisTab({ issue }: { issue: MaintenanceIssue }) {
                                     <Label htmlFor="fail">실패 - 이슈 지속</Label>
                                 </div>
                             </RadioGroup>
-                            <Button>분석 제출 및 종료</Button>
+                            <Button>분석 제출 및 사후관리로 전환</Button>
                         </div>
                     </>
                 )}

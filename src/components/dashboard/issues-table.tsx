@@ -48,10 +48,10 @@ export function IssuesTable({ issues }: { issues: MaintenanceIssue[] }) {
                             </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="all">모든 상태</SelectItem>
-                                <SelectItem value="SURVEILLANCE">감시</SelectItem>
-                                <SelectItem value="ACTION">조치</SelectItem>
-                                <SelectItem value="ANALYSIS">분석</SelectItem>
-                                <SelectItem value="COUNTERMEASURE">대책</SelectItem>
+                                <SelectItem value="점검">점검</SelectItem>
+                                <SelectItem value="조치중">조치중</SelectItem>
+                                <SelectItem value="정비완료">정비완료</SelectItem>
+                                <SelectItem value="사후관리">사후관리</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>

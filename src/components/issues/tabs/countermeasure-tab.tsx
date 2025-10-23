@@ -6,7 +6,7 @@ export function CountermeasureTab({ issue }: { issue: MaintenanceIssue }) {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>근본 원인 분석 및 대책</CardTitle>
+                <CardTitle>사후관리 및 대책</CardTitle>
                 <CardDescription>장기적인 예방 조치를 정의하기 위해 문제를 분석합니다.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
@@ -23,7 +23,7 @@ export function CountermeasureTab({ issue }: { issue: MaintenanceIssue }) {
                     </div>
                 ) : (
                     <p className="text-muted-foreground text-sm text-center py-4">
-                        이 이슈에 대한 대책이 필요하지 않거나 이전 단계가 완료되지 않았습니다.
+                        이 이슈에 대한 사후관리가 필요하지 않거나 이전 단계가 완료되지 않았습니다.
                     </p>
                 )}
             </CardContent>
