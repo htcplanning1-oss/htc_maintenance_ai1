@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "pump1",
+      "description": "Main cooling pump",
+      "imageUrl": "https://images.unsplash.com/photo-1701448149957-b96dbd1926ff?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxpbmR1c3RyaWFsJTIwcHVtcHxlbnwwfHx8fDE3NjExNDEzODh8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "industrial pump"
+    },
+    {
+      "id": "conveyorMotor",
+      "description": "Conveyor belt motor",
+      "imageUrl": "https://images.unsplash.com/photo-1692719094491-2746e82a8595?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxlbGVjdHJpYyUyMG1vdG9yfGVufDB8fHx8MTc2MTIwMTg1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electric motor"
+    },
+    {
+      "id": "hydraulicPress",
+      "description": "Hydraulic press machine",
+      "imageUrl": "https://images.unsplash.com/photo-1675176785803-bffbbb0cd2f4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxmYWN0b3J5JTIwbWFjaGluZXxlbnwwfHx8fDE3NjEyMDE4NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "factory machine"
+    },
+    {
+      "id": "airCompressor",
+      "description": "Industrial air compressor",
+      "imageUrl": "https://images.unsplash.com/photo-1646687125253-204972edf687?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxhaXIlMjBjb21wcmVzc29yfGVufDB8fHx8MTc2MTIwMTg1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "air compressor"
+    },
+    {
+      "id": "robotArm",
+      "description": "Robotic arm on a packaging line",
+      "imageUrl": "https://images.unsplash.com/photo-1563968743333-044cef800494?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyb2JvdGljJTIwYXJtfGVufDB8fHx8MTc2MTE5OTQzM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "robotic arm"
+    },
+    {
+      "id": "wornBearing",
+      "description": "A worn and damaged machine bearing",
+      "imageUrl": "https://images.unsplash.com/photo-1589391349202-900abe66462a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHx3b3JuJTIwYmVhcmluZ3xlbnwwfHx8fDE3NjEyMDE4NTJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "worn bearing"
+    },
+    {
+      "id": "newBearing",
+      "description": "A new, clean machine bearing",
+      "imageUrl": "https://images.unsplash.com/photo-1719212752790-fb82dd11de88?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxuZXclMjBiZWFyaW5nfGVufDB8fHx8MTc2MTIwMTg1MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "new bearing"
+    },
+    {
+      "id": "vibrationChart",
+      "description": "A chart showing vibration analysis",
+      "imageUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxkYXRhJTIwY2hhcnR8ZW58MHx8fHwxNzYxMTMxNTU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "data chart"
+    }
+  ]
 }
