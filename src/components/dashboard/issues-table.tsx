@@ -32,26 +32,26 @@ export function IssuesTable({ issues }: { issues: MaintenanceIssue[] }) {
             <CardHeader>
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <CardTitle>Ongoing Issues</CardTitle>
-                        <p className="text-sm text-muted-foreground">Maintenance tasks currently in progress.</p>
+                        <CardTitle>진행 중인 이슈</CardTitle>
+                        <p className="text-sm text-muted-foreground">현재 진행 중인 유지보수 작업입니다.</p>
                     </div>
                     <div className="flex gap-2 w-full sm:w-auto">
                         <Input 
-                            placeholder="Search issues..." 
+                            placeholder="이슈 검색..." 
                             className="w-full sm:w-64"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                         <Select value={statusFilter} onValueChange={setStatusFilter}>
                             <SelectTrigger className="w-[180px]">
-                                <SelectValue placeholder="Filter by status" />
+                                <SelectValue placeholder="상태로 필터링" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="all">All Statuses</SelectItem>
-                                <SelectItem value="SURVEILLANCE">Surveillance</SelectItem>
-                                <SelectItem value="ACTION">Action</SelectItem>
-                                <SelectItem value="ANALYSIS">Analysis</SelectItem>
-                                <SelectItem value="COUNTERMEASURE">Countermeasure</SelectItem>
+                                <SelectItem value="all">모든 상태</SelectItem>
+                                <SelectItem value="SURVEILLANCE">감시</SelectItem>
+                                <SelectItem value="ACTION">조치</SelectItem>
+                                <SelectItem value="ANALYSIS">분석</SelectItem>
+                                <SelectItem value="COUNTERMEASURE">대책</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>
@@ -62,12 +62,12 @@ export function IssuesTable({ issues }: { issues: MaintenanceIssue[] }) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-[120px]">Issue ID</TableHead>
-                                <TableHead>Equipment</TableHead>
-                                <TableHead>Title</TableHead>
-                                <TableHead className="w-[180px]">Status</TableHead>
-                                <TableHead>Assignee</TableHead>
-                                <TableHead className="text-right">Last Updated</TableHead>
+                                <TableHead className="w-[120px]">이슈 ID</TableHead>
+                                <TableHead>장비</TableHead>
+                                <TableHead>제목</TableHead>
+                                <TableHead className="w-[180px]">상태</TableHead>
+                                <TableHead>담당자</TableHead>
+                                <TableHead className="text-right">최종 업데이트</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -94,7 +94,7 @@ export function IssuesTable({ issues }: { issues: MaintenanceIssue[] }) {
                             ) : (
                                 <TableRow>
                                     <TableCell colSpan={6} className="h-24 text-center">
-                                        No matching issues found.
+                                        일치하는 이슈가 없습니다.
                                     </TableCell>
                                 </TableRow>
                             )}

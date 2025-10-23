@@ -8,8 +8,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const spaceGrotesk = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk' })
 
 export const metadata: Metadata = {
-  title: 'EquipCare',
-  description: 'Integrated aftermarket IT system for enhancing equipment reliability',
+  title: '한화토탈에너지스 회전기기 사후관리 시스템',
+  description: '장비 신뢰성 향상을 위한 통합 애프터마켓 IT 시스템',
 };
 
 export default function RootLayout({
@@ -18,7 +18,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="ko" className="dark">
       <body className={cn(
         "font-body antialiased",
         inter.variable,

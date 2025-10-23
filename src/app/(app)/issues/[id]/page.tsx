@@ -17,7 +17,7 @@ export default function IssuePage({ params }: { params: { id: string } }) {
       <Link href="/dashboard" legacyBehavior>
         <Button variant="outline" className="gap-2">
           <ArrowLeft className="h-4 w-4" />
-          Back to Dashboard
+          대시보드로 돌아가기
         </Button>
       </Link>
       <IssueDetailView issue={issue} />

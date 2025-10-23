@@ -13,7 +13,7 @@ export function AppHeader() {
 
       <div className="flex items-center gap-2">
         <GitCommitHorizontal className="h-6 w-6 text-primary" />
-        <h1 className="text-xl font-semibold font-headline">EquipCare</h1>
+        <h1 className="text-xl font-semibold font-headline">한화토탈에너지스 회전기기 사후관리 시스템</h1>
       </div>
 
       <div className="ml-auto">
@@ -29,15 +29,15 @@ export function AppHeader() {
           <DropdownMenuContent align="end" className="w-56">
             <DropdownMenuLabel>
               <div className="flex flex-col">
-                <span className="font-medium">Admin User</span>
+                <span className="font-medium">관리자</span>
                 <span className="text-xs text-muted-foreground">admin@equip.care</span>
               </div>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Settings</DropdownMenuItem>
+            <DropdownMenuItem>프로필</DropdownMenuItem>
+            <DropdownMenuItem>설정</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Logout</DropdownMenuItem>
+            <DropdownMenuItem>로그아웃</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

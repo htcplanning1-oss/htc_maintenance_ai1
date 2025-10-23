@@ -14,8 +14,8 @@ import { LayoutDashboard, History, PlusCircle, GitCommitHorizontal } from "lucid
 import { Button } from "../ui/button"
 
 const menuItems = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/history", label: "History", icon: History },
+  { href: "/dashboard", label: "대시보드", icon: LayoutDashboard },
+  { href: "/history", label: "이력", icon: History },
 ]
 
 export function AppSidebar() {
@@ -32,9 +32,9 @@ export function AppSidebar() {
           <GitCommitHorizontal className="h-8 w-8 text-primary" />
           <div className="flex flex-col">
             <h2 className="text-lg font-semibold font-headline text-sidebar-foreground">
-              EquipCare
+              사후관리 시스템
             </h2>
-            <p className="text-xs text-sidebar-foreground/70">Reliability Enhanced</p>
+            <p className="text-xs text-sidebar-foreground/70">신뢰성 향상</p>
           </div>
         </div>
       </SidebarHeader>
@@ -60,7 +60,7 @@ export function AppSidebar() {
           <Button asChild className="w-full">
             <a>
               <PlusCircle className="mr-2 h-4 w-4" />
-              New Issue
+              새 이슈
             </a>
           </Button>
         </Link>

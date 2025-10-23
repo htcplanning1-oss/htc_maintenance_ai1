@@ -11,33 +11,33 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent, ChartConfig } from "
 
 const chartConfig = {
     value: {
-        label: "Vibration (mm/s)",
+        label: "진동 (mm/s)",
     },
     Before: {
-        label: "Before",
+        label: "이전",
         color: "hsl(var(--chart-4))",
     },
     After: {
-        label: "After",
+        label: "이후",
         color: "hsl(var(--chart-2))",
     },
 } satisfies ChartConfig;
 
 const mockAnalysisData = [
-    { reading: 'Velocity', Before: 7.8, After: 1.2 },
-    { reading: 'Acceleration', Before: 5.2, After: 0.9 },
-    { reading: 'Displacement', Before: 6.5, After: 1.1 },
+    { reading: '속도', Before: 7.8, After: 1.2 },
+    { reading: '가속도', Before: 5.2, After: 0.9 },
+    { reading: '변위', Before: 6.5, After: 1.1 },
 ]
 
 export function AnalysisTab({ issue }: { issue: MaintenanceIssue }) {
     const isAnalyzable = issue.status === 'ANALYSIS';
-    const analysisData = issue.analysis?.data ? [{ name: 'Vibration', Before: issue.analysis.data[0].value, After: issue.analysis.data[1].value }] : mockAnalysisData.slice(0, 1);
+    const analysisData = issue.analysis?.data ? [{ name: '진동', Before: issue.analysis.data[0].value, After: issue.analysis.data[1].value }] : mockAnalysisData.slice(0, 1);
 
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Post-Maintenance Analysis</CardTitle>
-                <CardDescription>Verification of equipment status after repair work.</CardDescription>
+                <CardTitle>유지보수 후 분석</CardTitle>
+                <CardDescription>수리 작업 후 장비 상태 확인.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
                 {issue.analysis ? (
@@ -48,7 +48,7 @@ export function AnalysisTab({ issue }: { issue: MaintenanceIssue }) {
                         </div>
                         <p className="text-sm">{issue.analysis.summary}</p>
                         <div className="rounded-lg border bg-card text-card-foreground shadow-sm p-4">
-                            <h4 className="font-semibold mb-4">Vibration Analysis: Before vs. After</h4>
+                            <h4 className="font-semibold mb-4">진동 분석: 이전 vs. 이후</h4>
                             <ChartContainer config={chartConfig} className="h-[250px] w-full">
                                 <ResponsiveContainer width="100%" height="100%">
                                     <BarChart data={analysisData} accessibilityLayer>
@@ -64,33 +64,33 @@ export function AnalysisTab({ issue }: { issue: MaintenanceIssue }) {
                         </div>
 
                         <div className="flex items-center gap-4">
-                            <p className="font-semibold">Final Verdict:</p>
+                            <p className="font-semibold">최종 판정:</p>
                             <p className={`font-bold text-lg ${issue.analysis.result === 'Pass' ? 'text-green-500' : 'text-red-500'}`}>
-                                {issue.analysis.result}
+                                {issue.analysis.result === 'Pass' ? '통과' : '실패'}
                             </p>
                         </div>
                     </div>
                 ) : (
-                    <p className="text-muted-foreground text-sm text-center py-4">No analysis has been performed yet.</p>
+                    <p className="text-muted-foreground text-sm text-center py-4">아직 분석이 수행되지 않았습니다.</p>
                 )}
 
                 {isAnalyzable && (
                     <>
                         <Separator />
                         <div className="space-y-4">
-                            <h3 className="font-semibold">Submit Final Analysis</h3>
-                            {/* In a real app, this would be a more complex form */}
+                            <h3 className="font-semibold">최종 분석 제출</h3>
+                            {/* 실제 앱에서는 더 복잡한 폼이 될 것입니다. */}
                             <RadioGroup defaultValue="pass">
                                 <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="pass" id="pass" />
-                                    <Label htmlFor="pass">Pass - Issue Resolved</Label>
+                                    <Label htmlFor="pass">통과 - 이슈 해결됨</Label>
                                 </div>
                                 <div className="flex items-center space-x-2">
                                     <RadioGroupItem value="fail" id="fail" />
-                                    <Label htmlFor="fail">Fail - Issue Persists</Label>
+                                    <Label htmlFor="fail">실패 - 이슈 지속</Label>
                                 </div>
                             </RadioGroup>
-                            <Button>Submit Analysis & Close</Button>
+                            <Button>분석 제출 및 종료</Button>
                         </div>
                     </>
                 )}

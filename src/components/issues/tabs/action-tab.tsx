@@ -14,8 +14,8 @@ export function ActionTab({ issue }: { issue: MaintenanceIssue }) {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Maintenance Action Logs</CardTitle>
-                <CardDescription>Record of all repair and maintenance work performed.</CardDescription>
+                <CardTitle>유지보수 조치 기록</CardTitle>
+                <CardDescription>수행된 모든 수리 및 유지보수 작업 기록입니다.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
                 {issue.logs.length > 0 ? (
@@ -31,14 +31,14 @@ export function ActionTab({ issue }: { issue: MaintenanceIssue }) {
                                     <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
                                         {log.imageBeforeUrl && (
                                             <div>
-                                                <h4 className="font-medium text-sm mb-2">Old Part</h4>
-                                                <Image src={log.imageBeforeUrl} alt="Before action" width={400} height={300} className="rounded-md border object-cover aspect-[4/3]" data-ai-hint={log.imageBeforeHint} />
+                                                <h4 className="font-medium text-sm mb-2">기존 부품</h4>
+                                                <Image src={log.imageBeforeUrl} alt="조치 전" width={400} height={300} className="rounded-md border object-cover aspect-[4/3]" data-ai-hint={log.imageBeforeHint} />
                                             </div>
                                         )}
                                         {log.imageAfterUrl && (
                                             <div>
-                                                <h4 className="font-medium text-sm mb-2">New Part</h4>
-                                                <Image src={log.imageAfterUrl} alt="After action" width={400} height={300} className="rounded-md border object-cover aspect-[4/3]" data-ai-hint={log.imageAfterHint} />
+                                                <h4 className="font-medium text-sm mb-2">신규 부품</h4>
+                                                <Image src={log.imageAfterUrl} alt="조치 후" width={400} height={300} className="rounded-md border object-cover aspect-[4/3]" data-ai-hint={log.imageAfterHint} />
                                             </div>
                                         )}
                                     </div>
@@ -48,20 +48,20 @@ export function ActionTab({ issue }: { issue: MaintenanceIssue }) {
                         ))}
                     </div>
                 ) : (
-                    <p className="text-muted-foreground text-sm text-center py-4">No actions have been logged yet.</p>
+                    <p className="text-muted-foreground text-sm text-center py-4">아직 조치 기록이 없습니다.</p>
                 )}
 
                 {isActionable && (
                     <>
                         <Separator />
                         <div className="space-y-4">
-                            <h3 className="font-semibold">Add New Action Log</h3>
-                            <Textarea placeholder="Describe the maintenance action performed..." />
+                            <h3 className="font-semibold">새 조치 기록 추가</h3>
+                            <Textarea placeholder="수행한 유지보수 조치를 설명해주세요..." />
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <Button variant="outline"><Upload className="mr-2 h-4 w-4" /> Upload 'Old Part' Image</Button>
-                                <Button variant="outline"><Upload className="mr-2 h-4 w-4" /> Upload 'New Part' Image</Button>
+                                <Button variant="outline"><Upload className="mr-2 h-4 w-4" /> '기존 부품' 이미지 업로드</Button>
+                                <Button variant="outline"><Upload className="mr-2 h-4 w-4" /> '신규 부품' 이미지 업로드</Button>
                             </div>
-                            <Button>Submit Action Log</Button>
+                            <Button>조치 기록 제출</Button>
                         </div>
                     </>
                 )}

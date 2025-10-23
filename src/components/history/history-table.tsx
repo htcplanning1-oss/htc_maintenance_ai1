@@ -44,21 +44,21 @@ export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
             <CardHeader>
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div>
-                        <CardTitle>Completed Tasks</CardTitle>
-                        <p className="text-sm text-muted-foreground">A searchable archive of all resolved issues.</p>
+                        <CardTitle>완료된 작업</CardTitle>
+                        <p className="text-sm text-muted-foreground">해결된 모든 이슈의 검색 가능한 아카이브입니다.</p>
                     </div>
                     <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                         <Input 
-                            placeholder="Search equipment, title, RCA..." 
+                            placeholder="장비, 제목, RCA 검색..." 
                             className="w-full sm:w-64"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                         <div className="flex gap-2">
-                           <DatePicker date={dateFrom} setDate={setDateFrom} placeholder="From date" />
-                           <DatePicker date={dateTo} setDate={setDateTo} placeholder="To date" />
+                           <DatePicker date={dateFrom} setDate={setDateFrom} placeholder="시작 날짜" />
+                           <DatePicker date={dateTo} setDate={setDateTo} placeholder="종료 날짜" />
                         </div>
-                        <Button variant="ghost" onClick={clearFilters}>Clear</Button>
+                        <Button variant="ghost" onClick={clearFilters}>초기화</Button>
                     </div>
                 </div>
             </CardHeader>
@@ -67,12 +67,12 @@ export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
                     <Table>
                         <TableHeader>
                             <TableRow>
-                                <TableHead className="w-[120px]">Issue ID</TableHead>
-                                <TableHead>Equipment</TableHead>
-                                <TableHead>Title</TableHead>
-                                <TableHead className="w-[180px]">Status</TableHead>
-                                <TableHead>Resolved by</TableHead>
-                                <TableHead className="text-right">Completion Date</TableHead>
+                                <TableHead className="w-[120px]">이슈 ID</TableHead>
+                                <TableHead>장비</TableHead>
+                                <TableHead>제목</TableHead>
+                                <TableHead className="w-[180px]">상태</TableHead>
+                                <TableHead>해결자</TableHead>
+                                <TableHead className="text-right">완료일</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -99,7 +99,7 @@ export function HistoryTable({ issues }: { issues: MaintenanceIssue[] }) {
                             ) : (
                                 <TableRow>
                                     <TableCell colSpan={6} className="h-24 text-center">
-                                        No matching issues found.
+                                        일치하는 이슈가 없습니다.
                                     </TableCell>
                                 </TableRow>
                             )}

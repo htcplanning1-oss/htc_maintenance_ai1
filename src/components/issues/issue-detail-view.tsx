@@ -13,10 +13,10 @@ import { cn } from "@/lib/utils";
 const tabOrder: MaintenanceIssue['status'][] = ['SURVEILLANCE', 'ACTION', 'ANALYSIS', 'COUNTERMEASURE'];
 
 const tabConfig = {
-    'SURVEILLANCE': { icon: Circle, label: 'Surveillance' },
-    'ACTION': { icon: Wrench, label: 'Action' },
-    'ANALYSIS': { icon: FlaskConical, label: 'Analysis' },
-    'COUNTERMEASURE': { icon: Search, label: 'Countermeasure' }
+    'SURVEILLANCE': { icon: Circle, label: '감시' },
+    'ACTION': { icon: Wrench, label: '조치' },
+    'ANALYSIS': { icon: FlaskConical, label: '분석' },
+    'COUNTERMEASURE': { icon: Search, label: '대책' }
 }
 
 export function IssueDetailView({ issue }: { issue: MaintenanceIssue }) {
